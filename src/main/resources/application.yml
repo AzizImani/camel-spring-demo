@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: camel-spring-demo
+
+camel:
+  springboot:
+    name: MyCamelApplication
+    main-run-controller: true
+
+  rest:
+    component: platform-http
+    port: 8081
+    binding-mode: json
+
+logging:
+  level:
+    root: INFO
+    com.example.camel: DEBUG
+    org.apache.camel: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,camelroutes
+  endpoint:
+    health:
+      show-details: always
